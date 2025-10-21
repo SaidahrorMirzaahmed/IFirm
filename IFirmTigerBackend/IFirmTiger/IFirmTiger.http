@@ -1,0 +1,6 @@
+@IFirmTiger_HostAddress = http://localhost:5173
+
+GET {{IFirmTiger_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
