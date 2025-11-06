@@ -1,22 +1,24 @@
 # IFirmTiger Frontend
 
-A modern TypeScript frontend application for managing orders, built with Vite.
+A modern TypeScript frontend application for managing orders with AI-powered chat assistant, built with Vite.
 
 ## Features
 
 - 📊 **Orders Management**: View and navigate through paginated orders with smart status badges
+- 🤖 **AI Chat Assistant**: Integrated Expy Experience for intelligent order queries and support
 - 🎨 **Modern UI**: Beautiful gradient backgrounds, smooth animations, and glassmorphism effects
 - 🌓 **Dark/Light Mode**: Automatic theme switching based on system preferences
 - ⚡ **Fast**: Built with Vite for lightning-fast development and builds
 - 🔒 **Type-Safe**: Written in TypeScript with strict mode enabled
 - ✨ **Enhanced UX**: Loading spinners, status badges, hover effects, and smooth transitions
-- 📱 **Fully Responsive**: Optimized for all screen sizes with custom scrollbars
+- 📱 **Fully Responsive**: Split view on desktop, stacked layout on mobile
 
 ## Tech Stack
 
 - **Vite 7.1.7** - Build tool and dev server
 - **TypeScript 5.9.3** - Type-safe JavaScript
 - **ES2022** - Modern JavaScript features
+- **@wk/fab-expy-sdk** - AI chat integration
 - **Native Fetch API** - For backend communication
 
 ## Project Structure
@@ -25,15 +27,18 @@ A modern TypeScript frontend application for managing orders, built with Vite.
 IFirmTiger/
 ├── src/
 │   ├── components/
-│   │   └── OrdersTable.ts      # Orders table component with pagination
+│   │   ├── OrdersTable.ts      # Orders table component with pagination
+│   │   └── ExpyChat.ts         # AI chat assistant component
 │   ├── models/
 │   │   └── Order.ts            # TypeScript interfaces for Order and PagedResult
 │   ├── services/
 │   │   └── api.ts              # API service for backend communication
+│   ├── config.ts               # Application configuration
 │   ├── main.ts                 # Application entry point
-│   └── style.css               # Global styles
+│   └── style.css               # Global styles with chat layout
 ├── public/                     # Static assets
 ├── index.html                  # HTML entry point
+├── INTEGRATION_GUIDE.md        # Expy integration documentation
 └── package.json                # Dependencies and scripts
 ```
 
@@ -41,12 +46,18 @@ IFirmTiger/
 
 The application connects to a .NET backend API at:
 ```
-https://localhost:7117/api/Orders
+https://localhost:7117
 ```
 
-### API Endpoint
+You can configure this in an `.env` file:
+```bash
+VITE_API_BASE_URL=https://localhost:7117
+```
 
-**GET** `/api/Orders`
+### API Endpoints
+
+**GET** `/api/Orders` - Retrieve paginated orders
+**ALL** `/expy-api-proxy/*` - AI chat assistant proxy (secured backend route)
 
 **Query Parameters:**
 - `page` (number): Current page number (default: 1)

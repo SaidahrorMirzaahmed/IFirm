@@ -1,6 +1,7 @@
 import type { Order, PagedResult } from '../models/Order';
+import { config } from '../config';
 
-const API_BASE_URL = 'https://localhost:7117/api';
+const API_BASE_URL = `${config.apiBaseUrl}/api`;
 
 export class OrdersAPI {
   static async getOrders(page: number = 1, pageSize: number = 10): Promise<PagedResult<Order>> {

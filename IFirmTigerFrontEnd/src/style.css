@@ -66,9 +66,34 @@ h1 {
 #app {
   width: 100%;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 0;
   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
   background-attachment: fixed;
+}
+
+/* App Layout - Split view */
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  min-height: 100vh;
+  gap: 0;
+}
+
+.orders-section {
+  padding: 2rem;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.chat-section {
+  background: var(--bg-secondary);
+  border-left: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
 }
 
 /* Orders Container */
@@ -522,4 +547,102 @@ button:disabled {
 
 .table-container::-webkit-scrollbar-thumb:hover {
   background: var(--primary-hover);
+}
+
+/* Chat Section Styles */
+.chat-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+  border-bottom: 2px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.chat-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+#chat-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: calc(100vh - 120px);
+}
+
+/* Expy Chat Error State */
+.expy-chat-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  height: 100%;
+}
+
+.expy-chat-error h3 {
+  color: var(--danger-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.expy-chat-error p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  max-width: 350px;
+}
+
+/* Responsive - Stack layout on smaller screens */
+@media (max-width: 1200px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .orders-section {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .chat-section {
+    position: relative;
+    border-left: none;
+    border-top: 2px solid var(--border-color);
+    height: 600px;
+    min-height: 600px;
+  }
+
+  #chat-container {
+    height: calc(600px - 120px);
+  }
+}
+
+/* Adjust orders container when in split view */
+.orders-section .orders-container {
+  max-width: 100%;
+}
+
+/* Light mode adjustments for chat */
+@media (prefers-color-scheme: light) {
+  .chat-section {
+    background: white;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
+  }
 }
